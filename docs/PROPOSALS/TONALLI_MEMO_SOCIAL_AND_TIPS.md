@@ -82,7 +82,7 @@ This plan intentionally omits private operational rows, topology, credentials, i
 Code review of [RMZWallet](https://github.com/xolosArmy/RMZWallet) found two separate reply-related capabilities:
 
 1. **Tonalli Messages (Wallet dashboard)**: `src/routes/Dashboard.tsx` already shows received Tonalli OP_RETURN messages and a **Responder** action. It reads the sender address and message from a Chronik transaction and routes to `/send-xec` with `to`, suggested `msg`, and `replyTo=<original TXID>`. `src/routes/SendXEC.tsx` displays the TXID but currently calls `sendXEC(destinationAddress, amountInSats, message)` without embedding a verifiable parent reference into the transmitted payload. This is a real existing reply **UX**, not proof of a cryptographically linked TM1 public thread.
-2. **TM-COMM (private messaging)**: `src/features/privateMessaging` and `server/tmComm` include `replyToId`, authentication, private conversation boundaries, server-side idempotency and durable message records. Its documented A0 is a private, reservation-scoped staging architecture, *not* a public TM1 reply service. Do not reuse its private conversation store, tenancy or permissions as a public feed.
+2. **Private messaging (TM-COMM)** is functionally distinct from public TM1 replies. Preserve this separation: private conversations must not become part of the public feed. Internal architecture, operational details and implementation review remain outside this public proposal.
 
 **Updated S0 acceptance:** compare the existing `replyTo` route parameter to an explicit versioned TM1 parent-TXID envelope; specify canonical bytes and author binding, ensure backward compatibility, and protect against referring to an unrelated or unverified post.
 
