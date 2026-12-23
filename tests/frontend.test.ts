@@ -227,6 +227,33 @@ test('no-JavaScript page still exposes context, complete address, wallet link an
   assert.equal(page.window.document.querySelectorAll('.project').length, 0); page.window.close();
 });
 
+test('Petlacalli planning update is accessible outside the filterable project list', async () => {
+  const page = await dom();
+  try {
+    const doc = page.window.document;
+    const section = doc.querySelector('section#petlacalli')!;
+    assert.ok(doc.querySelector('nav a[href="#petlacalli"]'));
+    assert.equal(section.getAttribute('aria-labelledby'), 'petlacalli-title');
+    assert.match(section.querySelector('#petlacalli-title')!.textContent, /Petlacalli/);
+    assert.equal(section.querySelector('time')?.dateTime, '2026-12-23');
+    assert.match(section.textContent, /pre-engineering at priority P1/);
+    assert.match(section.textContent, /resumed on Tonalli Commerce Relay at priority P1/);
+    assert.ok(section.querySelector('a[href="https://ecash.mx/"]'));
+    assert.match(section.textContent, /simulated XEC payments/);
+    assert.match(section.textContent, /Sales have not opened/);
+    assert.equal(section.querySelector('form, button, iframe, script, a[href^="ecash:"]'), null);
+    assert.equal(section.closest('#roadmap'), null);
+
+    const value = await snapshot();
+    await mountRoadmap(doc, fetchText(canonicalJson(value))).reload();
+    assert.equal(doc.querySelectorAll('.project').length, value.projects.length);
+    assert.equal(doc.getElementById('public-count')?.textContent, String(value.projects.length));
+    assert.doesNotMatch(doc.getElementById('projects')!.textContent!, /Petlacalli|Tonalli Commerce Relay/);
+  } finally {
+    page.window.close();
+  }
+});
+
 test('dated audiovisual editorial outlook lists four initiatives without changing validated snapshot counts', async () => {
   const page = await dom(); const doc = page.window.document;
   const section = doc.getElementById('audiovisual')!;
