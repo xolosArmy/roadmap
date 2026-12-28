@@ -71,7 +71,7 @@ Any later live reader belongs in a private operator environment, with read-only 
 
 ## Petlacalli and direct sales
 
-The owner authorized a dated public planning note on 23 December 2026. The public scope covers Petlacalli pre-engineering, its intended uses, P1 priority for both efforts and the resumption of Tonalli Commerce Relay work for planned direct sales on ecash.mx. Keep the note in `#petlacalli` separate from the catalog and its counts. Check any revision against the canonical roadmap. Keep operational evidence, supplier details and commerce implementation private. A simulated checkout does not establish availability or payment readiness.
+The owner authorized a dated public planning note on 23 December 2026. The public scope covers Petlacalli pre-engineering, its intended uses, P1 priority for both efforts and the resumption of Tonalli Commerce Relay work for planned direct sales on ecash.mx. Keep the note in `#petlacalli` separate from the catalog and its counts. Check any revision against the canonical roadmap. Keep operational evidence, supplier details and commerce implementation private. A simulated checkout does not establish availability or payment readiness. The 27 December 2026 addition describes the P1 trust model as a design requirement pending validation. Preserve this distinction and the original commerce date.
 
 ## Manual editorial note for audiovisual initiatives
 
