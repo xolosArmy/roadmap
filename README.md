@@ -52,7 +52,7 @@ The full address is displayed and copied unchanged. The wallet URI contains no a
 
 ## Petlacalli planning update
 
-The [23 December 2026 update](https://roadmap.xolosarmy.xyz/#petlacalli) covers Petlacalli pre-engineering and the resumption of Tonalli Commerce Relay work for future direct sales on ecash.mx. Both decisions carry P1 priority. This editorial section is separate from the eight filterable projects. It offers no ordering or payment functionality.
+The [23 December 2026 update](https://roadmap.xolosarmy.xyz/#petlacalli) covers Petlacalli pre-engineering and the resumption of Tonalli Commerce Relay work for future direct sales on ecash.mx. Both decisions carry P1 priority. This editorial section is separate from the eight filterable projects. It offers no ordering or payment functionality. The 27 December P1 requirement treats connected systems, including our own, as potentially hostile. Device validation remains pending.
 
 ## Dated audiovisual strategic outlook
 
