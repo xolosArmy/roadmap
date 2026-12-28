@@ -237,6 +237,10 @@ test('Petlacalli planning update is accessible outside the filterable project li
     assert.match(section.querySelector('#petlacalli-title')!.textContent, /Petlacalli/);
     assert.equal(section.querySelector('time')?.dateTime, '2026-12-23');
     assert.match(section.textContent, /pre-engineering at priority P1/);
+    assert.ok(section.querySelector('time[datetime="2026-12-27"]'));
+    assert.match(section.textContent, /potentially hostile, including Tonalli Wallet/);
+    assert.match(section.textContent, /physical confirmation for each signature/);
+    assert.match(section.textContent, /refuse to sign\. Validation is pending/);
     assert.match(section.textContent, /resumed on Tonalli Commerce Relay at priority P1/);
     assert.ok(section.querySelector('a[href="https://ecash.mx/"]'));
     assert.match(section.textContent, /simulated XEC payments/);
